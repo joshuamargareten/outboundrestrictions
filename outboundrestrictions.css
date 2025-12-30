@@ -1,0 +1,79 @@
+.section-title {
+    color: var(--textColor4) !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    font-family: var(--fontOverride) !important;
+    margin-bottom: 20px;
+}
+
+
+.restriction-form .number-wrapper {
+	background: #444;
+	border-top: 1px solid #22ccff;
+	border-right: 1px solid #22ccff;
+	border-left: 1px solid #22ccff;
+	line-height: 30px;
+}
+
+.restriction-form .number-wrapper.placeholder > div,
+.restriction-form .number-wrapper:not(.placeholder) {
+	padding: 5px 10px;
+}
+
+.restriction-form .number-wrapper.placeholder .create-text:hover {
+	background: #222;
+	cursor: pointer;
+}
+
+.restriction-form .number-wrapper:first-child {
+	border-top-right-radius: 4px;
+	border-top-left-radius: 4px;
+}
+
+.restriction-form .number-wrapper:last-child {
+	border-bottom-right-radius: 4px;
+	border-bottom-left-radius: 4px;
+
+	border-bottom: 1px solid #22ccff;
+}
+
+.restriction-form .number-wrapper.placeholder {
+	background: none;
+	border: 1px dashed #999;
+}
+
+.restriction-form .number-wrapper.placeholder .create-inputs,
+.restriction-form .number-wrapper.placeholder.active .create-text {
+	display: none;
+}
+
+.restriction-form .number-wrapper.placeholder.active .create-inputs,
+.restriction-form .number-wrapper.placeholder .create-text {
+	display: inherit;
+}
+
+.restriction-form .list-numbers {
+	display: block;
+	width: 470px;
+}
+
+.restriction-form .list-numbers .add-number, .restriction-form .list-numbers .add-pin {
+	margin-bottom: 10px;
+	border-radius: 4px;
+}
+
+#upload_div_csv input[type="file"] {
+    display: none;
+}
+
+.custom-file-upload {
+	cursor: pointer;
+	margin-bottom: 10px;
+	display: inline-block;
+    padding: 8px 15px 10px 15px !important;
+	background-color: var(--buttonColor5);
+    vertical-align: middle;
+	text-align: center !important;
+	width: auto !important;
+	margin-top: 10px !important;
+}

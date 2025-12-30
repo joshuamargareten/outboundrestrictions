@@ -1,0 +1,287 @@
+<form class="form-horizontal restriction-form pill-content">
+	<div class="settings-section" style="display: block;">
+		<div class="section-title">{{i18n.callflows.outbound_restrictions.restrictionName}}</div>
+		<div class="section-content">
+			<div class="control-group clearfix">
+				<label class="control-label"
+					for="restriction_name">{{i18n.callflows.outbound_restrictions.restrictionName}}
+					*</label>
+				<div class="controls">
+					<input type="text" id="restriction_name" value="{{restriction.name}}"
+						placeholder="{{i18n.callflows.outbound_restrictions.namePlaceholder}}" {{#compare isAdmin '==='
+						false}}disabled{{/compare}} />
+				</div>
+			</div>
+		</div>
+	</div>
+	<hr style="margin-top: 30px; margin-bottom: 30px;">
+
+	<div class="settings-section" style="display: block;">
+		<div class="section-title">{{i18n.callflows.outbound_restrictions.matchingCriteria}}</div>
+		<div class="section-content">
+
+			<!-- 6) dropdown instead of radios -->
+			<div class="control-group clearfix">
+				<label class="control-label" for="match_type">{{i18n.callflows.outbound_restrictions.matchType}}
+					*</label>
+				<div class="controls">
+					<select id="match_type" {{#compare isAdmin '===' false}}disabled{{/compare}}>
+						<option value="numbers" {{#compare restriction.match_type '===' 'numbers'
+							}}selected{{/compare}}>
+							{{i18n.callflows.outbound_restrictions.numberList}}
+						</option>
+						<option value="regex" {{#compare restriction.match_type '===' 'regex' }}selected{{/compare}}>
+							{{i18n.callflows.outbound_restrictions.regexPattern}}
+						</option>
+					</select>
+				</div>
+			</div>
+
+			<div class="numbers-section"
+				style="{{#compare restriction.match_type '===' 'regex'}}display:none;{{/compare}}">
+
+				<div class="control-group clearfix">
+					<label class="control-label">{{i18n.callflows.outbound_restrictions.numbers}} *</label>
+					<div class="controls list-numbers">
+
+						<div class="add-number">
+							<div class="number-wrapper placeholder">
+								<div class="create-text">
+									<i class="icon-plus-sign"></i>
+									{{i18n.callflows.outbound_restrictions.addNumber}}
+								</div>
+
+								<div class="create-inputs">
+									<textarea rows="3" id="add_numbers_list"
+										placeholder="{{i18n.callflows.outbound_restrictions.numbersPlaceholder}}"
+										inputmode="tel" {{#compare isAdmin '===' false}}disabled{{/compare}}></textarea>
+
+									<div class="help-block">{{i18n.callflows.outbound_restrictions.numbersHelper}}</div>
+
+									<div id="upload_div_csv" class="clearfix">
+										<label for="csv_upload" class="custom-file-upload">
+											{{i18n.callflows.outbound_restrictions.uploadCSV}}
+
+											<input class="input-file monster-button" id="csv_upload" name="upload_csv"
+												type="file" accept=".csv">
+										</label>
+									</div>
+
+									<button id="add_numbers" type="button" style="margin-right: 10px;"
+										class="monster-button-primary" {{#compare isAdmin '==='
+										false}}disabled{{/compare}}>
+										{{i18n.callflows.outbound_restrictions.addNumber}}
+									</button>
+									<a href="javascript:void(0);" id="cancel_number">{{i18n.cancel}}</a>
+								</div>
+							</div>
+						</div>
+
+
+						<!-- display each saved number on a line -->
+						<div class="saved_numbers">
+							{{#each restriction.numbers}}
+							<div class="number-wrapper" data-number="{{this}}">
+								{{#monsterNumberWrapper this}}{{/monsterNumberWrapper}}
+								{{#compare ../isAdmin '===' true}}
+								<div class="actions-number pull-right">
+									{{#if ../miscSettings.enableGoogleIcons}}
+									<a class="delete-number material-symbols-icon-blocklist-delete"
+										href="javascript:void(0)">clear</a>
+									{{else}}
+									<a class="delete-number icon medium trash" href="javascript:void(0);"></a>
+									{{/if}}
+								</div>
+								{{/compare}}
+							</div>
+							{{/each}}
+						</div>
+					</div>
+				</div>
+
+				<input type="hidden" id="number_list" value="{{#each restriction.numbers}}{{this}},{{/each}}" />
+			</div>
+
+			<div class="regex-section"
+				style="{{#compare restriction.match_type '===' 'numbers'}}display:none;{{/compare}}">
+				<div class="control-group clearfix">
+					<label class="control-label"
+						for="regex_pattern">{{i18n.callflows.outbound_restrictions.regexPattern}}
+						*</label>
+					<div class="controls">
+						<input type="text" id="regex_pattern" value="{{restriction.regex}}"
+							placeholder="{{i18n.callflows.outbound_restrictions.regexPlaceholder}}" {{#compare
+							isAdmin '===' false}}disabled{{/compare}} />
+						<div class="help-block">{{i18n.callflows.outbound_restrictions.regexHelper}}</div>
+
+						<div class="regex-helpers" {{#compare isAdmin '===' false}}style="display:none;" {{/compare}}>
+							<button style="margin-right: 10px;" type="button" class="regex-helper monster-button"
+								data-pattern="^\\+1[2-9]\\d{2}[2-9]\\d{6}$">US DIDs</button>
+							<button style="margin-right: 10px;" type="button" class="regex-helper monster-button"
+								data-pattern="^\\+[2-9]\\d{7,}$">International DIDs</button>
+							<button style="margin-right: 10px;" type="button" class="regex-helper monster-button"
+								data-pattern="^\\+\\d+">All External Calls</button>
+							<button style="margin-right: 10px;" type="button" class="regex-helper monster-button"
+								data-pattern="^\\+1212[2-9]\\d{6}$">US Area 212</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+	<hr style="margin-top: 30px; margin-bottom: 30px;">
+
+	<div class="settings-section" style="display: block;">
+		<div class="section-title">{{i18n.callflows.outbound_restrictions.restrictionAction}}</div>
+		<div class="section-content">
+
+			<!-- 6) dropdown instead of radios -->
+			<div class="control-group clearfix">
+				<label class="control-label" for="action_type">{{i18n.callflows.outbound_restrictions.actionType}}
+					*</label>
+				<div class="controls">
+					<select id="action_type" {{#compare isAdmin '===' false}}disabled{{/compare}}>
+						<option value="block" {{#compare restriction.action '===' 'block' }}selected{{/compare}}>
+							{{i18n.callflows.outbound_restrictions.blockAction}}
+						</option>
+						<option value="pin" {{#compare restriction.action '===' 'pin' }}selected{{/compare}}>
+							{{i18n.callflows.outbound_restrictions.pinAction}}
+						</option>
+						<option value="allow" {{#compare restriction.action '===' 'allow' }}selected{{/compare}}>
+							{{i18n.callflows.outbound_restrictions.allowAction}}
+						</option>
+					</select>
+				</div>
+			</div>
+
+			<!-- 7/8) blacklist-like pins display + add one at a time; max 6 digits; digits only -->
+			<div class="pin-section"
+				style="{{#compare restriction.action '===' 'pin'}}{{else}}display:none;{{/compare}}">
+				<div class="control-group clearfix" {{#compare isAdmin '===' false}}style="display:none;" {{/compare}}>
+					<label class="control-label">{{i18n.callflows.outbound_restrictions.pins}} *</label>
+					<div class="controls list-numbers">
+
+						<div class="add-pin">
+							<div class="number-wrapper placeholder">
+								<div class="create-text">
+									<i class="icon-plus-sign"></i>
+									{{i18n.callflows.outbound_restrictions.addPin}}
+								</div>
+
+								<div class="create-inputs">
+									<input type="text" id="pin_value" class="input-medium"
+										placeholder="{{i18n.callflows.outbound_restrictions.pinPlaceholder}}"
+										inputmode="numeric" maxlength="6">
+									<button style="margin-left: 10px; margin-right: 10px;"
+										class="monster-button-primary" id="add_pin_value"
+										type="button">{{i18n.add}}</button>
+									<a href="javascript:void(0);" id="cancel_pin">{{i18n.cancel}}</a>
+								</div>
+							</div>
+						</div>
+
+						<div class="saved-pins">
+							{{#each restriction.pins}}
+							<div class="number-wrapper" data-pin="{{this}}">
+								{{this}}
+								<div class="actions-number pull-right">
+									{{#if ../miscSettings.enableGoogleIcons}}
+									<a class="delete-pin material-symbols-icon-blocklist-delete"
+										href="javascript:void(0)">clear</a>
+									{{else}}
+									<a class="delete-pin delete-number icon medium trash"
+										href="javascript:void(0);"></a>
+									{{/if}}
+								</div>
+							</div>
+							{{/each}}
+						</div>
+
+						<input type="hidden" id="pins_list" value="{{#each restriction.pins}}{{this}},{{/each}}" />
+						<div class="help-block">{{i18n.callflows.outbound_restrictions.pinHelper}}</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+	<hr style="margin-top: 30px; margin-bottom: 30px;">
+
+	<div class="settings-section" id="time-based-section"
+		style="{{#compare restriction.action '===' 'allow'}}display:none;{{/compare}}">
+		<div class="section-title">{{i18n.callflows.outbound_restrictions.timeBasedRestriction}}</div>
+		<div class="section-content">
+
+			<div class="control-group clearfix">
+				<label class="control-label">{{i18n.callflows.outbound_restrictions.enableTimeRestriction}}</label>
+				<div class="controls">
+					<label class="checkbox inline">
+						<input type="checkbox" id="use_time_restriction" {{#if
+							restriction.use_time_restriction}}checked{{/if}} {{#compare isAdmin '==='
+							false}}disabled{{/compare}} />
+					</label>
+				</div>
+			</div>
+
+			<div class="time-restriction-section"
+				style="{{#unless restriction.use_time_restriction}}display:none;{{/unless}}">
+				<div class="control-group clearfix">
+					<label class="control-label"
+						for="temporal_route_id">{{i18n.callflows.outbound_restrictions.selectTemporalRule}}</label>
+					<div class="controls">
+						<div style="width: 220px;">
+							<select id="temporal_route_id" {{#compare isAdmin '===' false}}disabled{{/compare}}>
+								<option value="">{{i18n.callflows.outbound_restrictions.selectTemporalRule}}</option>
+								{{#if restriction.temporal_route_id}}
+								<option value="{{restriction.temporal_route_id}}" selected>
+									{{restriction.temporal_route_id}}
+								</option>
+								{{/if}}
+							</select>
+						</div>
+
+						<div class="help-block">{{i18n.callflows.outbound_restrictions.temporalRuleHelper}}</div>
+
+						<!-- dt-callflows-like: create/edit controls -->
+						<div class="temporal-actions" {{#compare isAdmin '===' false}}style="display:none;"
+							{{/compare}}>
+							<a href="javascript:void(0);" type="button" id="create_temporal_rule"
+								style="margin-right: 10px;" class="non-fixed">
+								{{i18n.callflows.outbound_restrictions.createTemporalRule}}
+							</a>
+
+							<a href="javascript:void(0);" type="button" id="create_temporal_set"
+								style="margin-right: 10px;" class="non-fixed">
+								{{i18n.callflows.outbound_restrictions.createTemporalSet}}
+							</a>
+
+							<a href="javascript:void(0);" type="button" id="edit_temporal_route" class="non-fixed"
+								disabled>
+								{{i18n.callflows.outbound_restrictions.edit}}
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+
+	<!-- keep your delete hidden on create -->
+	<div class="action-bar clearfix" style="display:none;">
+		{{#if isEdit}}
+		<button type="button" class="monster-button-danger pull-left" id="delete_restriction"
+			data-id="{{restriction.id}}" data-name="{{restriction.name}}">
+			<i class="fa fa-trash"></i> {{i18n.callflows.outbound_restrictions.delete}}
+		</button>
+		{{/if}}
+
+		<button type="button" class="monster-button-success pull-right" id="save_restriction">
+			<i class="fa fa-save"></i> {{i18n.callflows.outbound_restrictions.save}}
+		</button>
+	</div>
+</form>
